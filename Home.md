@@ -5,13 +5,17 @@ Roadmap Image
 
 Source: Data with Baraa
 
-<u>Introduction</u>
-
-Includes the following:
-- What is SQL
-- Why Learn SQL?
-- What is Database & Types
-- SQL Commands
-- SQL Components
-- SQL Coding Styles
-- Setup Your Environment
+Links:
+- <u>Introduction</u>
+- <u>Query Data (SELECT)</u>
+- <u>Data Definition (DDL)</u>
+- <u>Data Manipulation (DML)</u>
+- <u>Filtering Data</u>
+- <u>Combining Data</u>
+- <u>Row-Level Functions</u>
+- <u>Aggregation & Analytical Functions</u>
+- <u>Advanced SQL Techniques</u>
+- <u>Performance Optimization</u>
+- <u>AI & SQL</u>
+- <u>SQL Projects</u>
+- <u>My thoughts about the Project</u>
