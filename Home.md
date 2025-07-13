@@ -5,6 +5,9 @@ Roadmap Image
 
 Source: Data with Baraa
 
+
+> [!NOTE]  
+> My Plan to Journal is to more or less follow the transcript video, and followed by comments or sections for me to share what I learn and understand
 Links:
 - [Introduction](https://github.com/muchcauliflower/SQL-Journal/wiki/Introduction)
 - <u>Query Data (SELECT)</u>
