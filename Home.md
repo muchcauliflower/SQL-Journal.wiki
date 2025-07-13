@@ -6,7 +6,7 @@ Roadmap Image
 Source: Data with Baraa
 
 Links:
-- <u>Introduction</u>
+- [Introduction](https://github.com/muchcauliflower/SQL-Journal/wiki/Introduction)
 - <u>Query Data (SELECT)</u>
 - <u>Data Definition (DDL)</u>
 - <u>Data Manipulation (DML)</u>
