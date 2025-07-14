@@ -4,4 +4,6 @@
 ## Requirements:
 ### [SQL Server Express](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
 
+<img width="415" height="401" alt="image" src="https://github.com/user-attachments/assets/acadd233-361b-4da1-ab61-5f91a3c3b4a8" />
+
 ### [SQL Server Management Studio](https://learn.microsoft.com/en-us/ssms/install/install?view=sql-server-ver16)
