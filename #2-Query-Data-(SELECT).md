@@ -25,14 +25,17 @@ after USE:
 # Clauses
 In every SQL Query there are many different sections that can help us called clauses. They are:
 1. [SELECT](#select-clause)
-2. DISTINCT
-3. TOP
+2. [DISTINCT](#distinct-clause)
+3. [TOP](#top-clause)
 4. [FROM](#from-clause)
 5. JOIN
 6. [WHERE](#where-clause)
 7. [GROUP BY](#group-by-clause)
-8. HAVING
+8. [Having](#having-clause)
 9. [ORDER BY](#order-by-clause)
+
+# Coding Order
+1. [Execution Order vs Coding Order](#execution-order-vs-coding-order)
 ---
 # SELECT CLAUSE
 ## SELECT * FROM
@@ -136,8 +139,10 @@ score,
 country
 FROM customers;
 ```
-- this will give the columns first_name, score, country, instead of the first_name, country, score.
----
+> this will give the columns first_name, score, country, instead of the first_name, country, score.
+
+[Return to clauses section](#clauses)
+--------------------------------------------------------------------
 ## WHERE CLAUSE
 - The WHERE clause helps users Filter data based on Conditions
 - Conditions that are not met will not be displayed or returned
@@ -172,7 +177,9 @@ FROM customers
 WHERE country = 'Germany';
 ```
 >This will only return the 1st and 4th row as both have 'Germany'
----
+
+[Return to clauses section](#clauses)
+--------------------------------------------------------------------
 ## ORDER BY CLAUSE
 We use ORDER BY CLAUSE to <u>Sort</u> data by
 - ASC: Ascending (Lowest to Highest Value)
@@ -237,7 +244,9 @@ score DESC;
 
 >[!NOTE]
 > Column order in ORDER BY is crucial, as sorting is sequential.
----
+
+[Return to clauses section](#clauses)
+--------------------------------------------------------------------
 
 ## GROUP BY Clause
 - Aggregate your date
@@ -316,13 +325,193 @@ GROUP BY country;
 ```
 
 > This selects the country, the sum of scores, and the number of customers. It is also grouped by the country.
----
+
+[Return to clauses section](#clauses)
+--------------------------------------------------------------------
+
+## Having Clause
+- It <u>filters</u> data <u>after</u> Aggregation
+- Can be <u>used</u> only with <u>GROUP BY</u>
+
+## Syntax for HAVING clause
+```
+SELECT
+country,
+SUM(score),
+FROM TABLE
+GROUP BY country
+HAVING SUM(score)>800
+```
+> When using HAVING clause, we are using the aggregated column, in his case: <u><b>SUM(score)>800</b></u>
+
+### Order of how the query processes
+1. ``` FROM TABLE ```
+2. ``` Group by Country ```
+
+> SQL will aggregate the data by country. so it will group the rows with the same value of the country. They will group the whole rows by countries
+
+3. ``` HAVING SUM(score)>800 ```
+- Now the filter will be used in which the condition of the total score must be higher than 800 and SQL will check the new results after the aggregation. Since Germany has a total score of 850, it meets the condition and it will stay in the result. In the example, only UK will be removed as it does not meet the conditions
+
+4. ''' SELECT '''
+- After filtering the conditions, now SQL will select the values.
+
+## Why use HAVING when there is a WHERE clause?
+- In SQL, there are many ways on how to filter data based on scenarios.
+
+example of using WHERE and HAVING
+
+[Step-by-step process on using both WHERE and HAVING](#step-by-step-process-of-where-and-having)
+
+```
+SELECT
+country,
+SUM(score)
+FROM customers
+WHERE score > 400
+GROUP BY country
+HAVING SUM(score)>800;
+```
+> In this scenario, we are filtering based on scores twice, which would be WHERE score > 400 and HAVING SUM(score) > 800
+
+>[!IMPORTANT]
+>The difference is <b><u>WHEN</u></b> the filter is <b><u>HAPPENING</b></u>.
+
+> If you want to filter the data BEFORE the aggregation, you want to filter the original data, you can use the WHERE clause. But if you want to filter the data AFTER the aggregation. USE HAVING
+
+>[!IMPORTANT]
+>TLDR: WHERE CLAUSE: used BEFORE aggregation (BEFORE THE SUM),
+
+>[!IMPORTANT]
+>HAVING: used AFTER the aggregation (AFTER THE SUM)
+
+## STEP BY STEP PROCESS OF WHERE AND HAVING
+1. ``` FROM TABLE ```
+> Selects the table in the database
+
+current data:
+
+<img src="https://github.com/user-attachments/assets/449e53fc-e5bc-41ea-a376-a4ec339fc286" width="300" />
+
+2. ``` WHERE SCORE > 400 ```
+> It filters the table in to remove the rows that are less than 400
+
+<img src="https://github.com/user-attachments/assets/ceab0d70-5f4e-48ac-a43a-8f0b56ac6bad" width="300" />
+
+> The rows for ID 1, maria Germany, 350 and ID 5, peter, USA, 0, have been removed as their scores are less than 400
+
+3. ``` GROUP BY country ```
+> Where the aggregation happens, in but for the example above, there is no aggregation due to each row having different countries.
+
+4. ``` HAVING SUM(score)>800 ```
+> The filter again to remove rows of SUM(score) that is less than 800.
+
+<img src="https://github.com/user-attachments/assets/a956ad79-c7d5-4161-9760-6e5a34d7a9a4" width="300" />
+
+> USA is only left as Germany and UK has scores lesser than 800.
+
+### Only when HAVING is used.
+```
+SELECT
+country,
+SUM(score)
+FROM customers
+GROUP BY country
+HAVING SUM(score)>800;
+```
+
+<img src="https://github.com/user-attachments/assets/3e33c8be-8132-47d3-907b-7d615cd1dfef" width="300" />
+
+> The reason why Germany is added was due to the WHERE CLAUSE. Since on a WHERE Clause, 1, maria Germany, 350 was removed due to the condition score > 400. hence only ID 4, Martin, Germany, 500 left and no SUM was present.
+
+## TASK HAVING Clause
+Task: Find the average score for each country, considering only customers with  a score not equal to 0
+
+```
+SELECT
+country,
+AVG(score) AS average_score
+FROM customers
+WHERE score != 0
+GROUP BY country
+HAVING AVG(score) > 430;
+```
+> Output would be UK, 750, and USA, 900
+
+[Return to clauses section](#clauses)
+--------------------------------------------------------------------
+
+## DISTINCT Clause
+- DISTINCT clause <b><u>Removes Duplicates (Repeated Values)</u></b>
+- Each value <b><u>appears only ONCE</u></b>
+
+## Syntax for DISTINCT Clause
+
+```
+SELECT DISTINCT
+country
+FROM Table
+```
+
+> So in this query. The 'country' column is selected. It then filters so only a value only repeats ONCE.
+
+> For the case, the output would be Germany, USA, UK, Germany, USA
+
+> but due to DISTINCT, the 2nd Germany and USA will be removed since they were already selected
+
+### TASK for DISTINCT Clause
+Task: Return a <u>unique list</u> of all countries
+
+```
+SELECT DISTINCT
+country
+FROM customers;
+```
+> Will only return Germany, USA, UK
+
+[Return to clauses section](#clauses)
+--------------------------------------------------------------------
+
+## TOP Clause
+- Restrict the <u>number of rows</u> returned
+
+## Syntax of TOP Clause
+```
+SELECT TOP 3 *
+FROM TABLE
+```
+> Quite simple to understand, it will return only the <u>first 3 rows of the table</u>.
+
+## TASK for TOP clause
+Task 1: Retrieve the <u>Top 3 Customers with the highest scores</u>
+
+```
+SELECT TOP 3 *
+FROM customers
+ORDER BY score DESC;
+```
+
+> Output would be [2, John, USA, 900], [3, George, UK, 750], [4, Martin, Germany, 500].
+
+Task 2: Get the Two Most Recent Orders
+
+```
+SELECT TOP 2 *
+FROM orders
+ORDER BY order_date DESC;
+```
+
+> Output would be [1004, 6, 2021-08-31, 10], [1003, 3, 2021-06-18, 20]
+
+[Return to clauses section](#clauses)
+--------------------------------------------------------------------
+
+## Execution Order vs Coding Order
+
+Illustration from Data with Baraa on the difference
+
+<img src="https://github.com/user-attachments/assets/2d591dd6-71fd-46a2-aa8b-c79a81ef7117" width="900" />
 
 
 
-
-
-
-
-
-
+## JOIN Clause
