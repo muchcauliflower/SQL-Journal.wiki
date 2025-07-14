@@ -15,7 +15,41 @@
 
 UI of SSMS:
 
-<img src="https://github.com/user-attachments/assets/de60d75e-ba8a-48eb-9e03-2eb5c855fe83" width="800" />
+<img src="https://github.com/user-attachments/assets/de60d75e-ba8a-48eb-9e03-2eb5c855fe83" width="1000" />
+
+## Restoring a database (For exercises purposes)
+In the tutorial video, there are 2 ways that were shared, through <b>.sql</b> files that gave the whole script. or through a <b>.bak</b> files.
+
+### .sql files
+
+you can simply just open the .sql file with a text editor and copy the text.
+
+<img src="https://github.com/user-attachments/assets/ec7c11c0-5b73-4a15-8521-ad6c2dedf975" width="700" />
+
+It can be pasted on by clicking on 'New Query' when you're logged in SSMS.
+
+<img src="https://github.com/user-attachments/assets/0c1a8adc-9e44-45dd-a445-097c01eed954" widgth="600" />
+
+A new window will pop up at the empty space called the SQL Editor window
+
+<img src="https://github.com/user-attachments/assets/2ca2d852-be8c-4641-aef7-9b095b6bc275" width="1000" />
+
+## IMPORTANT:
+
+<img alt="image" src="https://github.com/user-attachments/assets/7b3b7ea7-82a5-44e6-82ad-6776de2a58f6" width="1000" />
+
+## Object Explorer
+- Used for finding your schemas, tables.
+
+## SQL Editor
+- The part to edit and execute commands to your SQL Databases
+
+## Menu
+- Provides a wide range of features. Most importantly to select which Database is selected and the 'Execute' Action.
+
+
+
+
 
 
 
