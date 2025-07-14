@@ -7,8 +7,6 @@ This is the First part of the road map which is the Introduction
 - [What is a Database and Types](#what-is-a-database-and-types)
 - [SQL Commands](#sql-commands)
 - [Why learn SQL?](#why-learn-sql)
-- [SQL Components](#sql-components)
-- [SQL Coding Style](#sql-coding-style)
 - [Setup Your Environment](#setup-your-environment)
 
 ---
@@ -156,10 +154,5 @@ Data Query Language
 - In most or all tech industries, jobs like software engineers, data analytics, and data engineers will need to deal with databases
 ### Reason 3: Industry Standard
 - Most Industries like PowerBI, Tableau, KAFKA, Spark, Synapse, have a uniformed programming language they use for database management which is SQL.
-
-## SQL Components
-
-
-## SQL Coding Style
 
 ### Setup Your Environment
