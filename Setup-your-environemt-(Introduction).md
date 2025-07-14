@@ -19,8 +19,8 @@ UI of SSMS:
 
 ## Restoring a database (For exercises purposes)
 In the tutorial video, there are 2 ways that were shared, through <b>.sql</b> files that gave the whole script. or through a <b>.bak</b> files.
-
-### .sql files
+---
+### .sql file method
 
 you can simply just open the .sql file with a text editor and copy the text.
 
@@ -46,6 +46,44 @@ A new window will pop up at the empty space called the SQL Editor window
 
 ## Menu
 - Provides a wide range of features. Most importantly to select which Database is selected and the 'Execute' Action.
+---
+
+## .bak file method
+
+- In the Object Explorer. Right click on the databases, click on "Restore Database.."
+
+<img src="https://github.com/user-attachments/assets/1de3600c-7c45-4c72-90f9-a0a4cd33e565" width="400"/>
+
+### This will pop up
+
+<img src="https://github.com/user-attachments/assets/f30193a3-f1f7-4c4f-862b-42cd5a32a560" width="500" />
+
+- Click 'Device:', and the ' ... ' button
+
+<img src="https://github.com/user-attachments/assets/4a1de24b-c93e-4245-8b30-276fc2e35992" width="544" />
+
+### A window 'Select backup devices' will pop up
+
+<img src="https://github.com/user-attachments/assets/10194da8-2535-420d-af21-c2439c128486" width="500"/>
+
+- Click add. and select the .bak file you wish to restore
+
+<img src="https://github.com/user-attachments/assets/1fbecf14-846b-41e6-9c9b-19884f475ca9" width="350" />
+
+MAKE SURE TO SELECT THE MEDIA BEFORE PRESSING OK
+
+<img src="https://github.com/user-attachments/assets/f987f10a-287f-40cc-8d43-8bfa7463cc10" width="500" />
+
+MAKE SURE IT IS HIGHLIGHTED AS WELL BEFORE RESTORING
+
+<img src="https://github.com/user-attachments/assets/2b05939c-b059-4967-bb11-f9541e43beef" width="400" />
+
+## Now you can find the database in the database folder by the object explorer
+
+<img alt="Database restored" src="https://github.com/user-attachments/assets/b1267912-c363-448a-8e18-82678d64fac0" width="250" />
+
+
+
 
 
 
