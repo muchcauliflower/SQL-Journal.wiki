@@ -3,7 +3,12 @@
 
 ## Requirements:
 ### [SQL Server Express](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
-
-<img width="415" height="401" alt="image" src="https://github.com/user-attachments/assets/acadd233-361b-4da1-ab61-5f91a3c3b4a8" />
+<img src="https://github.com/user-attachments/assets/acadd233-361b-4da1-ab61-5f91a3c3b4a8" width="250" />
 
 ### [SQL Server Management Studio](https://learn.microsoft.com/en-us/ssms/install/install?view=sql-server-ver16)
+<img src="https://github.com/user-attachments/assets/95bd97b3-f8cf-4c2e-8782-b4ff34bc11da" width="600" />
+
+### [Waterworks sample data (Optional)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure?view=sql-server-ver16&tabs=ssms)
+<img src="https://github.com/user-attachments/assets/d282ff0b-a3f1-4496-90fb-28599eeadce9" width="700" />
+
+
