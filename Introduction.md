@@ -6,6 +6,7 @@ This is the First part of the road map which is the Introduction
 - [What is SQL?](#what-is-sql)
 - [What is a Database and Types](#what-is-a-database-and-types)
 - [SQL Commands](#sql-commands)
+- [Why learn SQL?](#why-learn-sql)
 - [SQL Components](#sql-components)
 - [SQL Coding Style](#sql-coding-style)
 - [Setup Your Environment](#setup-your-environment)
@@ -135,10 +136,29 @@ It is parameter..? or rule on what kind of data type is stored. Example of data 
 - Numeric (INT, DECIMAL)
 - Text (CHAR, VARCHAR)
 - Date & Time (Date: '2025-10-30', Time: '09:30:00')
-
+---
 ## SQL Commands
+### Types of SQL Commands
+Data Definition Language
+- CREATE, ALTER, DROP
+
+Data Manipulation Language
+- INSERT, UPDATE, DELETE
+
+Data Query Language
+- SELECT
+---
+
+## Why learn SQL?
+### Reason 1: <b>We need to talk to the data</b>
+- This is quite explanatory. In order to deal with database, we have to have the appropriate language to interact with them. 
+### Reason 2: High Demand
+- In most or all tech industries, jobs like software engineers, data analytics, and data engineers will need to deal with databases
+### Reason 3: Industry Standard
+- Most Industries like PowerBI, Tableau, KAFKA, Spark, Synapse, have a uniformed programming language they use for database management which is SQL.
 
 ## SQL Components
+
 
 ## SQL Coding Style
 
