@@ -154,5 +154,3 @@ Data Query Language
 - In most or all tech industries, jobs like software engineers, data analytics, and data engineers will need to deal with databases
 ### Reason 3: Industry Standard
 - Most Industries like PowerBI, Tableau, KAFKA, Spark, Synapse, have a uniformed programming language they use for database management which is SQL.
-
-### Setup Your Environment
