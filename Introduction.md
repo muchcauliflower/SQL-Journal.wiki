@@ -7,8 +7,7 @@ This is the First part of the road map which is the Introduction
 - [What is a Database and Types](#what-is-a-database-and-types)
 - [SQL Commands](#sql-commands)
 - [Why learn SQL?](#why-learn-sql)
-- [Setup Your Environment](#setup-your-environment)
-
+- [Setup your environment (Separate page)](https://github.com/muchcauliflower/SQL-Journal/wiki/Setup-your-environemt-(Introduction))
 ---
 
 ## What is SQL?
