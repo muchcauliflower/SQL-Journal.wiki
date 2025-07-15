@@ -11,7 +11,7 @@ Source: Data with Baraa
 Links:
 - [#1 Introduction](https://github.com/muchcauliflower/SQL-Journal/wiki/Introduction)
 - [#2 Query Data (SELECT)](https://github.com/muchcauliflower/SQL-Journal/wiki/%232-Query-Data-(SELECT))
-- [Data Definition (DDL)](https://github.com/muchcauliflower/SQL-Journal/wiki/%233-Data-Definition-(DDL))
+- [#3 Data Definition (DDL)](https://github.com/muchcauliflower/SQL-Journal/wiki/%233-Data-Definition-(DDL))
 - <u>Data Manipulation (DML)</u>
 - <u>Filtering Data</u>
 - <u>Combining Data</u>
