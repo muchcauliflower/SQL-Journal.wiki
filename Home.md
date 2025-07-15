@@ -14,7 +14,7 @@ Links:
 - [#3 Data Definition (DDL)](https://github.com/muchcauliflower/SQL-Journal/wiki/%233-Data-Definition-(DDL))
 - [#4 Data Manipulation (DML)](https://github.com/muchcauliflower/SQL-Journal/wiki/%234-Data-Manipulation-(DML))
 - [#5 Filtering Data](https://github.com/muchcauliflower/SQL-Journal/wiki/%235-Filtering-Data)
-- <u>Combining Data</u>
+- [#6 Combining Data](https://github.com/muchcauliflower/SQL-Journal/wiki/%236-Combining-Data)
 - <u>Row-Level Functions</u>
 - <u>Aggregation & Analytical Functions</u>
 - <u>Advanced SQL Techniques</u>
