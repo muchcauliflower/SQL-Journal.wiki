@@ -36,7 +36,13 @@ In every SQL Query there are many different sections that can help us called cla
 
 # Coding Order
 1. [Execution Order vs Coding Order](#execution-order-vs-coding-order)
----
+
+# Extras
+I don't know where to classify them under, it seems to be extra tips, and perhaps good practices.
+1. [Multi-Queries](#multi-queries)
+2. [Static Values](#static-values)
+3. [Highlight & Execute](#highlight)
+-------------------------------------------------------
 # SELECT CLAUSE
 ## SELECT * FROM
 ## SELECT *
@@ -141,7 +147,7 @@ FROM customers;
 ```
 > this will give the columns first_name, score, country, instead of the first_name, country, score.
 
-[Return to clauses section](#clauses)
+### [Return to clauses section](#clauses)
 --------------------------------------------------------------------
 ## WHERE CLAUSE
 - The WHERE clause helps users Filter data based on Conditions
@@ -178,7 +184,7 @@ WHERE country = 'Germany';
 ```
 >This will only return the 1st and 4th row as both have 'Germany'
 
-[Return to clauses section](#clauses)
+### [Return to clauses section](#clauses)
 --------------------------------------------------------------------
 ## ORDER BY CLAUSE
 We use ORDER BY CLAUSE to <u>Sort</u> data by
@@ -245,7 +251,7 @@ score DESC;
 >[!NOTE]
 > Column order in ORDER BY is crucial, as sorting is sequential.
 
-[Return to clauses section](#clauses)
+### [Return to clauses section](#clauses)
 --------------------------------------------------------------------
 
 ## GROUP BY Clause
@@ -326,7 +332,7 @@ GROUP BY country;
 
 > This selects the country, the sum of scores, and the number of customers. It is also grouped by the country.
 
-[Return to clauses section](#clauses)
+### [Return to clauses section](#clauses)
 --------------------------------------------------------------------
 
 ## Having Clause
@@ -438,7 +444,7 @@ HAVING AVG(score) > 430;
 ```
 > Output would be UK, 750, and USA, 900
 
-[Return to clauses section](#clauses)
+### [Return to clauses section](#clauses)
 --------------------------------------------------------------------
 
 ## DISTINCT Clause
@@ -469,7 +475,7 @@ FROM customers;
 ```
 > Will only return Germany, USA, UK
 
-[Return to clauses section](#clauses)
+### [Return to clauses section](#clauses)
 --------------------------------------------------------------------
 
 ## TOP Clause
@@ -503,15 +509,71 @@ ORDER BY order_date DESC;
 
 > Output would be [1004, 6, 2021-08-31, 10], [1003, 3, 2021-06-18, 20]
 
-[Return to clauses section](#clauses)
+### [Return to clauses section](#clauses)
 --------------------------------------------------------------------
+## JOIN Clause
 
+### [Return to clauses section](#clauses)
+--------------------------------------------------------------------
 ## Execution Order vs Coding Order
 
 Illustration from Data with Baraa on the difference
 
 <img src="https://github.com/user-attachments/assets/2d591dd6-71fd-46a2-aa8b-c79a81ef7117" width="900" />
 
+### [Return to clauses section](#clauses)
+--------------------------------------------------------------------
+# Extras
+## Multi-Queries
+In SSMS, you can simply run multiple queries.
 
+Example:
 
-## JOIN Clause
+<img src="https://github.com/user-attachments/assets/476ac926-d6f5-44b6-a5a9-ca2c21a6da81" width="350" />
+
+Doing so will provide 2 returns of tables.
+
+To run 2 or more queries instead of 1 query with multiple SELECTS, use the semi colon ``` ; ```
+
+eg.
+
+```
+SELECT * FROM customers;
+
+SELECT * FROM orders;
+```
+
+[Return to clauses section](#clauses)
+--------------------------------------------------------------------
+## Static Values
+- You can create your own value by doing the following:
+```
+--- static_number ---
+SELECT 123
+
+--- static_string ---
+SELECT 'Hello' AS static_string
+```
+### Uses cases for static values.
+
+We can simply create a new column with static values. In more applications, we can create the static value to be conditioned so that a different value can show up.
+
+Example:
+
+<img src="https://github.com/user-attachments/assets/4df82404-e27e-4d35-98b3-9b723abdfe72" width="350" />
+
+> We can use to create a column "customer_type" and make it so that everyone is a new customer
+
+Example for conditions:
+
+<img src="https://github.com/user-attachments/assets/b42b86aa-841b-48dc-bd6a-cc1e949f4eb7" width="350" />
+
+> A condition in which if the score is higher then 400, the customer type will be 'regular' instead of 'new customer'
+--------------------------------------------------------------------
+## Highlight & Execute
+### Highlight
+- If you simply have multiple queries and only want to execute one. You can just highlight the query you want and then execute it.
+-If you choose to only execute without highlighting, SQL will execute every query in the script
+
+[Return to clauses section](#clauses)
+--------------------------------------------------------------------
