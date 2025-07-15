@@ -12,7 +12,7 @@ Links:
 - [#1 Introduction](https://github.com/muchcauliflower/SQL-Journal/wiki/Introduction)
 - [#2 Query Data (SELECT)](https://github.com/muchcauliflower/SQL-Journal/wiki/%232-Query-Data-(SELECT))
 - [#3 Data Definition (DDL)](https://github.com/muchcauliflower/SQL-Journal/wiki/%233-Data-Definition-(DDL))
-- <u>Data Manipulation (DML)</u>
+- [#4 Data Manipulation (DML)](https://github.com/muchcauliflower/SQL-Journal/wiki/%234-Data-Manipulation-(DML))
 - <u>Filtering Data</u>
 - <u>Combining Data</u>
 - <u>Row-Level Functions</u>
