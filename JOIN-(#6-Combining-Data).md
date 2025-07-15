@@ -251,7 +251,7 @@ The results for ``` ANTI LEFT JOIN ```, ``` ANTI RIGHT JOIN ```, ``` ANTI FULL J
 
 ### [return to top](#basic-joins)
 ----------------------------------------------------------------------
-## Conclusion
+## Multi-table queries and Conclusion
 - There will be many scenarios which require to think on how to join the tables especially on cases in which there may require to join 3 or more tables.
 - It is just a matter on practice on how to join.
 
