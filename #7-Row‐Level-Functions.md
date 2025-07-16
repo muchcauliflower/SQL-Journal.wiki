@@ -25,11 +25,11 @@ There are many types of functions, these include:
 Source: [datacamp](https://www.datacamp.com/tutorial/sql-string-functions)
 
 These functions are:
-1. CONCAT
-2. LOWER/UPPER
-3. TRIM
-4. REPLACE
-5. LEN
+1. [CONCAT](#concat)
+2. [LOWER/UPPER](#lower-and-upper-functions)
+3. [TRIM](#trim)
+4. [REPLACE](#replace)
+5. [LEN](#len)
 6. LEFT
 7. RIGHT
 8. SUBSTRING
@@ -71,6 +71,7 @@ SELECT CONCAT('SQL ', 'is ', 'fun!');
 [Return to String Functions](#string-functions)
 --------------------------------------------------------------------
 ### LOWER/UPPER
+#### Lower and Upper Functions
 - The ``` LOWER ``` and ``` UPPER ``` converts the text in the field to <u>upper-case</u>
 
 ### Syntax and examples for UPPER() and LOWER()
@@ -117,7 +118,7 @@ TRIM([characters FROM]string)
 |Parameter      |Description|
 |---------------|-----------|
 |characters FROM|Optional. Specific characters to remove|
-|string         |Required. The string to removs spaces or characters from|
+|string         |Required. The string to removes spaces or characters from|
 
 Example of TRIM():
 ```
@@ -143,7 +144,7 @@ SELECT RTRIM('SQL Tutorial     ') AS RightTrimmedString;
 [Return to String Functions](#string-functions)
 --------------------------------------------------------------------
 
-### REPLACE()
+### REPLACE
 - The ``` REPLACE() ``` function replaces all occurrences of a substring within a string, with a new substring
 - This means. replace will replace <u>ALL<u> of that same character.
 
@@ -176,6 +177,109 @@ SELECT REPLACE('ABC ABC ABC', 'a', 'c');
 
 There is a function that is similar to replacing called ``` STUFF() ```
 
-### STUFF Function
+### STUFF
 - The ```STUFF()``` Function is similar to REPLACE() in which it deletes a part and inserts.
 - The function deletes a part of a string and then inserts another part into the string, starting at a <u>specified position.</u>
+
+### Syntax of STUFF() Function
+```
+STUFF(string, start, length, new_string)
+```
+
+|Parameter      |Description|
+|---------------|-----------|
+|string         |Required. String to be modified|
+|start          |Required. The position in string to <u>start<u> to delete some character|
+|length         |Required. The number of characters to delete from string|
+|new_string     |Required. The new string to insert into string at the start position|
+
+
+Example of STUFF() Function
+```
+SELECT STUFF('SQL Tutorial', 1, 3, 'HTML'); 
+```
+> Explanation, the replace starts in the first position or index, at 'S', and the length 3 will remove the 3 indexes starting from the starting index. so 'SQL'.
+
+[Return to String Functions](#string-functions)
+--------------------------------------------------------------------
+
+### LEN
+- Returns the length of the string
+
+### Syntax of LEN
+```
+LEN(string)
+```
+
+Example cases of LEN() function
+```
+SELECT LEN('W3Schools.com'); 
+```
+> Returns 13
+
+>[!NOTE]
+>Trailing spaces at the end of the string is not included when calculating.
+
+>However, when there is spaces after the starting string, it is calculated.
+
+>To include the trailing spaces, use ``` DATALENGTH() ``` function.
+
+```
+SELECT DATALENGTH('   W3Schools.com   '); 
+```
+
+> It will count both leading and trailing spaces instead of the start and end of a string.
+
+[Return to String Functions](#string-functions)
+--------------------------------------------------------------------
+
+### LEFT
+- The ```LEFT()``` function extracts a number of characters from a string (starting from the left)
+
+### Syntax for LEFT()
+```
+LEFT(string, number_of_chars)
+```
+
+Example of LEFT():
+
+```
+SELECT LEFT('SQL Tutorial', 3) AS ExtractString;
+```
+> Returns only 'SQL'
+
+### RIGHT
+- Just like ``` LEFT() ```, ``` RIGHT() ``` extracts a number of characters from a string starting from the right.
+
+### Syntax for RIGHT()
+```
+RIGHT(string, number_of_chars)
+```
+
+Example of RIGHT():
+
+```
+SELECT RIGHT('SQL Tutorial', 3) AS ExtractString; 
+```
+
+> Returns 'ial'
+
+[Return to String Functions](#string-functions)
+--------------------------------------------------------------------
+
+### SUBSTRING
+- Instead of Replacing or Stuffing. ```SUBSTRING()``` extracts the characters of a string
+
+### Syntax of SUBSTRING()
+```
+SUBSTRING(string, start, length)
+```
+
+Example of SUBSTRING()
+```
+SELECT SUBSTRING('SQL Tutorial', 1, 3) AS ExtractString; 
+```
+> Returns 'SQL'
+
+[Return to String Functions](#string-functions)
+--------------------------------------------------------------------
