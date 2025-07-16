@@ -30,9 +30,9 @@ These functions are:
 3. [TRIM](#trim)
 4. [REPLACE](#replace)
 5. [LEN](#len)
-6. LEFT
-7. RIGHT
-8. SUBSTRING
+6. [LEFT](#left)
+7. [RIGHT](#right)
+8. [SUBSTRING](#substring)
 
 ### CONCAT
 - CONCAT or concatenate simply adds two strings together.
