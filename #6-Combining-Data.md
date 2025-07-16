@@ -8,4 +8,4 @@ I believe there are many things to cover, so i plan to separate them on their ow
 
 Pages:
 1. [JOIN](https://github.com/muchcauliflower/SQL-Journal/wiki/JOIN-(%236-Combining-Data))
-2. [Set Operators](https://github.com/muchcauliflower/SQL-Journal/wiki/SET-Operators-(%236-Combining-Data))
+2. [Set Operators](https://github.com/muchcauliflower/SQL-Journal/wiki/SET-Operators-(%236-Combining-Data).)
