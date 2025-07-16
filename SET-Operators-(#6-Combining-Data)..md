@@ -13,6 +13,12 @@ There are 4 types of SET Operators:
 3. [EXCEPT](#except)
 4. [INTERCEPT](#intercept)
 
+Others:
+- [Delta Detection](#delta-detection)
+- [Data Completeness Check](#data-completeness-check)
+
+[Overall and summary](#overall-and-summary)
+
 For each method there are different rules
 
 <img src="https://github.com/user-attachments/assets/b47459cc-abaa-4570-938c-f3d218d992d6" width="1000" />
@@ -254,7 +260,7 @@ Visual Representation:
 > We use EXCEPT to between 2 tables to make sure there are no missing or mismatched rows.
 > Simple checking EXCEPT from database A to database B and vice versa and checking the return results. If there are results, there are discrepancies.
 
-## Overall and summary:
+## Overall and summary
 
 This is a summary from Data with Baraa
 
