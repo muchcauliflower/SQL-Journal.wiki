@@ -15,7 +15,7 @@ Links:
 - [#4 Data Manipulation (DML)](https://github.com/muchcauliflower/SQL-Journal/wiki/%234-Data-Manipulation-(DML))
 - [#5 Filtering Data](https://github.com/muchcauliflower/SQL-Journal/wiki/%235-Filtering-Data)
 - [#6 Combining Data](https://github.com/muchcauliflower/SQL-Journal/wiki/%236-Combining-Data)
-- <u>Row-Level Functions</u>
+- [#7 Row-Level Functions</u](https://github.com/muchcauliflower/SQL-Journal/wiki/%237-Row%E2%80%90Level-Functions)
 - <u>Aggregation & Analytical Functions</u>
 - <u>Advanced SQL Techniques</u>
 - <u>Performance Optimization</u>
