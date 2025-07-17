@@ -9,7 +9,7 @@ Source: Data with Baraa
 > [!NOTE]  
 > My Plan to Journal is to more or less follow the transcript video, and followed by comments or sections for me to share what I learn and understand
 Links:
-- [#1 Introduction](https://github.com/muchcauliflower/SQL-Journal/wiki/Introduction)
+- [#1 Introduction](https://github.com/muchcauliflower/SQL-Journal/wiki/%231-Introduction)
 - [#2 Query Data (SELECT)](https://github.com/muchcauliflower/SQL-Journal/wiki/%232-Query-Data-(SELECT))
 - [#3 Data Definition (DDL)](https://github.com/muchcauliflower/SQL-Journal/wiki/%233-Data-Definition-(DDL))
 - [#4 Data Manipulation (DML)](https://github.com/muchcauliflower/SQL-Journal/wiki/%234-Data-Manipulation-(DML))
