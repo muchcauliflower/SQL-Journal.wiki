@@ -17,4 +17,5 @@ There are many types of functions, these include:
 1. [String Functions](https://github.com/muchcauliflower/SQL-Journal/wiki/String-Functions-(%237-Row%E2%80%90Level-Functions))
 2. [Numeric Functions](https://github.com/muchcauliflower/SQL-Journal/wiki/Numeric-Functions-(%237-Row%E2%80%90Level-Functions))
 3. [Date & Time Functions](https://github.com/muchcauliflower/SQL-Journal/wiki/Date-&-Time-Functions-(%237-Row%E2%80%90Level-Functions))
+4. [Null Functions](https://github.com/muchcauliflower/SQL-Journal/wiki/Null-Functions-(%237-Row%E2%80%90Level-Functions))
 5. Case Statements
