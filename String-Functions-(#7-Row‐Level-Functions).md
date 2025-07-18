@@ -49,7 +49,7 @@ SELECT CONCAT('SQL ', 'is ', 'fun!');
 
 > Either make a separate string or add a space in the provided string given that it is able to be edited.
 
-[Return to top](#function-list)
+[Return to top](#string-functions)
 --------------------------------------------------------------------
 ### LOWER/UPPER
 #### Lower and Upper Functions
@@ -81,7 +81,7 @@ FROM Customers;
 ```
 > Will return a column ``` UppercaseCustomerName``` and ```LowercaseCustomerName``` with fields of data in upper-case and lower-case
 
-[Return to top](#function-list)
+[Return to top](#string-functions)
 --------------------------------------------------------------------
 
 ### TRIM
@@ -122,7 +122,7 @@ SELECT RTRIM('SQL Tutorial     ') AS RightTrimmedString;
 > Simply just removes the trailing spaces from the strings.
 
 
-[Return to top](#function-list)
+[Return to top](#string-functions)
 --------------------------------------------------------------------
 
 ### REPLACE
@@ -181,7 +181,7 @@ SELECT STUFF('SQL Tutorial', 1, 3, 'HTML');
 ```
 > Explanation, the replace starts in the first position or index, at 'S', and the length 3 will remove the 3 indexes starting from the starting index. so 'SQL'.
 
-[Return to top](#function-list)
+[Return to top](#string-functions)
 --------------------------------------------------------------------
 
 ### LEN
@@ -211,7 +211,7 @@ SELECT DATALENGTH('   W3Schools.com   ');
 
 > It will count both leading and trailing spaces instead of the start and end of a string.
 
-[Return to top](#function-list)
+[Return to top](#string-functions)
 --------------------------------------------------------------------
 
 ### LEFT
@@ -245,7 +245,7 @@ SELECT RIGHT('SQL Tutorial', 3) AS ExtractString;
 
 > Returns 'ial'
 
-[Return to top](#function-list)
+[Return to top](#string-functions)
 --------------------------------------------------------------------
 
 ### SUBSTRING
@@ -262,5 +262,5 @@ SELECT SUBSTRING('SQL Tutorial', 1, 3) AS ExtractString;
 ```
 > Returns 'SQL'
 
-[Return to top](#function-list)
+[Return to top](#string-functions)
 --------------------------------------------------------------------
