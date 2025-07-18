@@ -16,8 +16,7 @@ There are many types of functions, these include:
 
 1. [String Functions](#string-functions)
 2. [Numeric Functions](#numeric-functions)
-3. Date & Time Functions
-4. Null Functions
+3. [Date & Time Functions](#datetime-functions)
 5. Case Statements
 
 ## String Functions
@@ -435,4 +434,221 @@ SELECT RAN();
 
 [Return to top](#function-list)
 --------------------------------------------------------------------
+## DateTime Functions
 
+In SSMS or SQL Server, there are many Date and time datatypes. These include:
+- ``` time ```
+- ``` date ```
+- ``` smalldatetime ```
+- ``` datetime ```
+- ``` datetime2 ```
+- more
+
+In SQL, 
+- the <u>date</u> is comprised with 3 parts: The <b>year</b>, <b>month</b>, and <b>day</b>.
+- as for the time, being comprised of: <b>hours</b>, <b>minutes</b>, and <b>seconds</b>.
+
+Example of the date format:
+``` 2025-08-20 (YYYY-MM-DD) ```
+
+Example of the time format:
+``` 18:55:45 ```
+
+If we put them together, we get a ```Timestamp``` (for oracle, postgres, MySQL) or ``` Datetime2 ``` (for SQL Server)
+
+Example of Datetime2:
+``` 2025-08-20 18:55:45 ```
+
+### Date and Time Values
+We have 3 different sources to get the date and time:
+1. Date Column from a table
+- We can get date and time from the columns that have the datetime value
+2. Hardcoded Constant String Value
+3. GETDATE() Function
+- This returns the current date and time at the moment when the query is executed.
+
+## Date and time functions overview
+
+- We can use the different datetime functions to manipulate such as extracting parts of the date and time.
+
+- We can also change the date format
+
+- We can do calculations as well such as adding years or finding the differences of 2 days.
+
+- Lastly we can test the date or validate if the date is true.
+
+There are 4 types of datetime functions the follow are:
+1. Part Extraction
+2. Format & Casting
+3. Calculation
+4. Validation
+
+## Part Extraction
+- These functions are able to extract parts of the date and time of a value.
+These functions are:
+- [DAY()](#day-month-and-year-function)
+- [MONTH()](#day-month-and-year-function)
+- [YEAR()](#day-month-and-year-function)
+- [DATEPART](#datepart-function)
+- [DATENAME](#datename-function)
+- [DATETRUNC](#datetrunc-function
+- [EOMONTH()](#eomonth-function)
+
+### DAY() | MONTH() | YEAR()
+### day month and year function
+- Extracts the integer representing the respective parts of a date.
+
+Syntax of DAY():
+```
+DAY(date)
+```
+
+Syntax of MONTH():
+```
+MONTH(date)
+```
+
+Syntax of YEAR():
+```
+YEAR(date)
+```
+
+> Using GETDATE() function for today's date of 18/7/2025
+Example and output of the following functions:
+
+Using DAY() function:
+```
+SELECT DAY(GETDATE());
+```
+
+> Returns 18
+
+Using MONTH() function:
+```
+SELECT MONTH(GETDATE());
+```
+
+> Returns 7
+
+Using YEAR() function:
+```
+SELECT YEAR(GETDATE());
+```
+
+> Returns 2025
+
+### DATEPART Function
+- The DATEPART() function returns a specified part of a date.
+- This function will return an integer value.
+
+Syntax of DATEPART()
+```
+DATEPART(interval, date)
+```
+
+Using DATEPART() function:
+```
+SELECT DATEPART(year, GETDATE()) AS DatePartInt;
+```
+> This is similar to using the previous functions but instead of using the function alone, we are able to use parameters and arguments on what we are looking for.
+
+
+### Interval Parameter
+The ``` interval `` parameter accepts the following
+- year, yyyy, yy = Year
+- quarter, qq, q = Quarter
+- month, mm, m = month
+- dayofyear, dy, y = Day of the year
+- day, dd, d = Day of the month
+- week, ww, wk = Week
+- weekday, dw, w = Weekday
+- hour, hh = hour
+- minute, mi, n = Minute
+- second, ss, s = Second
+- millisecond, ms = Millisecond
+- microsecond, mcs = Microsecond
+- Nanosecond, ns = Nanosecond
+- tzoffset, tz = Timezone offset
+- iso_week, isowk, isoww = ISO week
+
+- The ```DATEPART()``` function is able to return much more detailed parts of a datetime value
+
+### DATENAME Function
+- The ``` DATENAME() ``` function returns a specified part of a date.
+- This function returns the result as a string value.
+
+Syntax for DATENAME()
+```
+DATENAME(interval, date)
+```
+
+[See the parameter values for ``` interval ```](#interval-parameter)
+
+Use of DATENAME() function:
+
+```
+SELECT(DATENAME(MM, GETDATE())) AS NameOfMonth;
+```
+> Returns ``` July ```
+
+
+### DATETRUNC Function
+- ``` DATETRUNC ``` function returns an input date truncate to a specified datepart.
+
+Syntax of DATETRUNC():
+```
+DATETRUNC(interval, date)
+```
+
+[See the parameter values for ``` interval ```](#interval-parameter)
+
+Use of DATETRUNC():
+```
+SELECT(DATETRUNC(MM, GETDATE())) AS TruncatedFromMonth;
+```
+
+> This returns ``` 2025-07-01 00:00:00.000 ```. The values after month (DD,mi,ss,ms,ns) gets truncated.
+
+### EOMONTH Function
+- ``` EOMONTH() ``` returns the last day of the month containing a specified date, with an optional offset.
+
+Syntax of EOMONTH:
+```
+EOMONTH ( start_date [ , month_to_add ] )
+```
+
+- ``` start_date ``` is the date of which to return the last day of the month.
+- ``` month_to_add ``` is an <u>optional</u> expression that specifies the number of months to add to the ``` start_date ```
+
+Example of EOMONTH():
+```
+SELECT(EOMONTH(GETDATE())) AS LastDayOfMonth;
+```
+
+> Returns ``` 2025-07-31 ```. Last day of the month of July 2025
+
+With the ``` month_to_add ``` expression added:
+```
+SELECT(EOMONTH(GETDATE(), 2)) AS LastDayOfMonthAfter2Months;
+```
+
+> Returns ``` 2025-09-30 ```. Last day of September as 2 months was added to the original date.
+
+[Return to top](#function-list)
+--------------------------------------------------------------------
+
+## Format and Casting
+- These functions are able to change the formats of the date and time values.
+These functions include:
+- FORMAT()
+- CONVERT()
+- CAST()
+
+## Calculations
+- These functions calculate the date and times
+These functions include:
+- DATEADD()
+- DATEFIDD
+
+## Validation
+- This only includes one: ``` ISDATE ```.
