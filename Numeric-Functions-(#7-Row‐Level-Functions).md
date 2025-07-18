@@ -15,7 +15,7 @@ While <u>string</u> functions are used to manipulate text. Numeric Functions are
 > NOTE: Not every function exists in SSMS. There are ways or equivalents to it in SSMS.
 
 Commonly used SQL Numeric Functions are:
-1. ABS()
+## 1. ABS()
 - Absolute value: returns absolute value of a number (converts negative numbers to positive)
 
 Syntax of ABS():
@@ -33,7 +33,7 @@ SELECT ABS(-25)
 [Return to top](#numeric-functions)
 --------------------------------------------------------------------
 
-2. CEIL()/CEILING()
+## 2. CEIL()/CEILING()
 - Rounds a number <b>up</b>.
 
 Syntax of CEIL():
@@ -51,7 +51,7 @@ SELECT CEIL(12.34);
 [Return to top](#numeric-functions)
 --------------------------------------------------------------------
 
-3. FLOOR()
+## 3. FLOOR()
 - Rounds a number <b>down</b>.
 
 Syntax of FLOOR():
@@ -70,7 +70,7 @@ SELECT FLOOR(12.63);
 [Return to top](#numeric-functions)
 --------------------------------------------------------------------
 
-4. ROUND()
+## 4. ROUND()
 - Rounds a number to a specified number of <u>decimal places</u>.
 
 Syntax of ROUND():
@@ -88,7 +88,7 @@ SELECT ROUND(15.6789, 2);
 [Return to top](#numeric-functions)
 --------------------------------------------------------------------
 
-5. TRUNCATE()
+## 5. TRUNCATE()
 - Removes the decimal places <u>without any rounding</u>.
 - It truncates the <b>number to the specified number of decimal places</b> 
 
@@ -107,7 +107,7 @@ SELECT TRUNCATE(12.98765, 2)
 [Return to top](#numeric-functions)
 --------------------------------------------------------------------
 
-6. MOD()
+## 6. MOD()
 - Returns the remainder of a division operation. Usually for tasks like determining even/odd numbers or finding remainders in mathematical operations.
 
 Syntax of MOD():
@@ -124,7 +124,7 @@ SELECT MOD(10, 3);
 [Return to top](#numeric-functions)
 --------------------------------------------------------------------
 
-7. POWER()
+## 7. POWER()
 - Function is used to raise a number to the power of another number. Usually used in mathematical calculations like compound interest or growth rate.
 
 Syntax of POWER():
@@ -141,7 +141,7 @@ SELECT POWER(2,3);
 [Return to top](#numeric-functions)
 --------------------------------------------------------------------
 
-8. SQRT()
+## 8. SQRT()
 - Returns a square root of a number. This is useful for mathematical calculations involving geometry or statistical analysis.
 
 Syntax of SQRT():
@@ -158,7 +158,7 @@ SELECT SQRT(16);
 [Return to top](#numeric-functions)
 --------------------------------------------------------------------
 
-9. RAND()
+## 9. RAND()
 - RAND() function generates a random floating-point number between 0 and 1. This function is commonly used for simulations, lotteries of generating random samples.
 
 Syntax for RAND():
