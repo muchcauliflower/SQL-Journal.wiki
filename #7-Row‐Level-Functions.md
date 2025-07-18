@@ -415,7 +415,6 @@ SELECT SQRT(16);
 ```
 > Output: 4
 
-
 9. RAND()
 - RAND() function generates a random floating-point number between 0 and 1. This function is commonly used for simulations, lotteries of generating random samples.
 
@@ -477,10 +476,10 @@ We have 3 different sources to get the date and time:
 
 ### Types of datetime functions
 There are 4 types of datetime functions the follow are:
-1. Part Extraction
-2. Format & Casting
-3. Calculation
-4. Validation
+1. [Part Extraction](#part-extraction)
+2. [Format & Casting](#format-and-casting)
+3. [Calculation](#calculation)
+4. [Validation](#validation)
 
 ## Part Extraction
 - These functions are able to extract parts of the date and time of a value.
@@ -535,6 +534,7 @@ SELECT YEAR(GETDATE());
 ```
 
 > Returns 2025
+
 [Return to types of datetime functions](#types-of-datetime-functions)
 --------------------------------------------------------------------------------
 ### DATEPART Function
@@ -554,7 +554,7 @@ SELECT DATEPART(year, GETDATE()) AS DatePartInt;
 
 
 ### Interval Parameter
-The ``` interval `` parameter accepts the following
+The ``` interval ``` parameter accepts the following
 - year, yyyy, yy = Year
 - quarter, qq, q = Quarter
 - month, mm, m = month
@@ -612,6 +612,7 @@ SELECT(DATETRUNC(MM, GETDATE())) AS TruncatedFromMonth;
 ```
 
 > This returns ``` 2025-07-01 00:00:00.000 ```. The values after month (DD,mi,ss,ms,ns) gets truncated.
+
 [Return to types of datetime functions](#types-of-datetime-functions)
 --------------------------------------------------------------------------------
 ### EOMONTH Function
@@ -645,11 +646,120 @@ SELECT(EOMONTH(GETDATE(), 2)) AS LastDayOfMonthAfter2Months;
 ## Format and Casting
 - These functions are able to change the formats of the date and time values.
 These functions include:
-- FORMAT()
-- CONVERT()
-- CAST()
+- [FORMAT()](Format Function)
+- [CONVERT()](Convert Function)
+- [CAST()](Cast Function)
 
-## Calculations
+### Format Function
+- ``` FORMAT() ``` formats a value with a specified format
+
+Syntax of FORMAT():
+```
+FORMAT(value, format, culture);
+```
+
+``` value ```: Required. The value to be formatted
+``` format ```: Required. The format pattern
+``` culture ```: Optional. Specifies a culture (from SQL Server 2017)
+
+```
+SELECT FORMAT(12345678, '##-##-####');
+```
+
+> Returns ``` 12-34-5678 ```
+
+Besides date Formatting, ``` FORMAT ``` can also manipulate and change other values or formats such as currencies
+
+```
+SELECT FORMAT(1234.56, 'C', 'en-US') AS USD,    -- $1,234.56
+       FORMAT(1234.56, 'C', 'fr-FR') AS EuroFR, -- 1 234,56 €
+       FORMAT(1234.56, 'C', 'ja-JP') AS Yen;    -- ¥1,235
+
+```
+
+[Return to format and casting functions](#format-and-casting)
+--------------------------------------------------------------------------------
+
+### Convert Function
+``` CONVERT() ``` converts a value into a specified type.
+
+Syntax for ``` CONVERT(): ``
+```
+CONVERT(data_type(Length), expression, style)
+```
+
+Examples of ``` CONVERT ```
+
+1. Convert string to a date:
+
+```
+SELECT CONVERT(DATE, '2025-07-18') AS ConvertedDate;
+-- Result: 2025-07-18
+```
+> The static data ``` '25-07-18' ``` was a ``` STRING ``` and now is converted into a ``` DATE ``` data type.
+
+2. Convert a datetime to a string with formatting
+```
+SELECT CONVERT(VARCHAR, GETDATE(), 101) AS USFormat;
+```
+> Returns ```07/18/2025```
+
+> ``` 101 ``` is an optional argument which is a style. these are the following styles.
+
+|Style|Format    |Example   |
+|-----|----------|----------|
+|101  |mm/dd/yyyy|07/18/2025|
+|102  |dd/mm/yyyy|18/07/2024|
+|103  |yyyymmdd  |20250718  |
+
+3. Convert a float into an integer
+```
+SELECT CONVERT(INT, 123.45) AS ConvertedInt;
+```
+
+> Returns 123
+
+4. Convert Integer to a String
+```
+SELECT CONVERT(VARCHAR, 12345) AS StringValue;
+```
+> Returns '12345'
+
+5. Returns datetime as a time(as a string)
+```
+SELECT CONVERT(VARCHAR, GETDATE(), 108) AS TimeOnly;
+-- Output: '14:35:22' (hh:mm:ss)
+```
+
+[Return to format and casting functions](#format-and-casting)
+--------------------------------------------------------------------------------
+
+### Cast Function
+- Similar to ```CONVERT()```. ``` CAST() ``` converts a value of any type into a specified datatype.
+
+Syntax of CAST()
+```
+CAST(expression AS datatype(Length))
+```
+
+Example of CAST()
+```
+SELECT CAST(25.65 AS varchar);
+```
+> Returns ``` 25.65 ``` as a VARCHAR.
+
+### Difference between CAST() and CONVERT()
+- ``` CAST() ``` follows American National Standards Institute (ANSI) Standards while ``` CONVERT() ``` does not.
+- ``` CONVERT() ``` has ```datastyles```. making conversion more exclusive to other formats.
+
+[Return to format and casting functions](#format-and-casting)
+--------------------------------------------------------------------------------
+
+
+[Return to types of datetime functions](#types-of-datetime-functions)
+--------------------------------------------------------------------------------
+
+## Calculation
 - These functions calculate the date and times
 These functions include:
 - DATEADD()
