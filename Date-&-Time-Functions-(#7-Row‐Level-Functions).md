@@ -1,0 +1,1 @@
+This page is for Date & Time Functions (#7 Row‐Level Functions).
