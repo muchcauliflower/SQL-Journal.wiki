@@ -1,0 +1,1 @@
+This page is for String Functions (#7 Row‐Level Functions)
