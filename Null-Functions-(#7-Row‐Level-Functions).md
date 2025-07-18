@@ -1,0 +1,1 @@
+This page is for Null Functions (#7 Row-Level Functions).
