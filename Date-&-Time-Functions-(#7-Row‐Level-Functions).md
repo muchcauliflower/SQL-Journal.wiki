@@ -1,5 +1,7 @@
 This page is for Date & Time Functions (#7 Row‐Level Functions).
 
+[Return to main page](https://github.com/muchcauliflower/SQL-Journal/wiki/%237-Row%E2%80%90Level-Functions)
+
 ## DateTime Functions
 
 In SSMS or SQL Server, there are many Date and time datatypes. These include:
