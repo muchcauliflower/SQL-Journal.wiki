@@ -387,8 +387,6 @@ SELECT MOD(10, 3);
 ```
 > Output: 1
 
-
-
 7. POWER()
 - Function is used to raise a number to the power of another number. Usually used in mathematical calculations like compound interest or growth rate.
 
@@ -477,6 +475,7 @@ We have 3 different sources to get the date and time:
 
 - Lastly we can test the date or validate if the date is true.
 
+### Types of datetime functions
 There are 4 types of datetime functions the follow are:
 1. Part Extraction
 2. Format & Casting
@@ -491,7 +490,7 @@ These functions are:
 - [YEAR()](#day-month-and-year-function)
 - [DATEPART](#datepart-function)
 - [DATENAME](#datename-function)
-- [DATETRUNC](#datetrunc-function
+- [DATETRUNC](#datetrunc-function)
 - [EOMONTH()](#eomonth-function)
 
 ### DAY() | MONTH() | YEAR()
@@ -536,7 +535,8 @@ SELECT YEAR(GETDATE());
 ```
 
 > Returns 2025
-
+[Return to types of datetime functions](#types-of-datetime-functions)
+--------------------------------------------------------------------------------
 ### DATEPART Function
 - The DATEPART() function returns a specified part of a date.
 - This function will return an integer value.
@@ -573,6 +573,9 @@ The ``` interval `` parameter accepts the following
 
 - The ```DATEPART()``` function is able to return much more detailed parts of a datetime value
 
+[Return to types of datetime functions](#types-of-datetime-functions)
+--------------------------------------------------------------------------------
+
 ### DATENAME Function
 - The ``` DATENAME() ``` function returns a specified part of a date.
 - This function returns the result as a string value.
@@ -591,7 +594,8 @@ SELECT(DATENAME(MM, GETDATE())) AS NameOfMonth;
 ```
 > Returns ``` July ```
 
-
+[Return to types of datetime functions](#types-of-datetime-functions)
+--------------------------------------------------------------------------------
 ### DATETRUNC Function
 - ``` DATETRUNC ``` function returns an input date truncate to a specified datepart.
 
@@ -608,7 +612,8 @@ SELECT(DATETRUNC(MM, GETDATE())) AS TruncatedFromMonth;
 ```
 
 > This returns ``` 2025-07-01 00:00:00.000 ```. The values after month (DD,mi,ss,ms,ns) gets truncated.
-
+[Return to types of datetime functions](#types-of-datetime-functions)
+--------------------------------------------------------------------------------
 ### EOMONTH Function
 - ``` EOMONTH() ``` returns the last day of the month containing a specified date, with an optional offset.
 
@@ -634,8 +639,8 @@ SELECT(EOMONTH(GETDATE(), 2)) AS LastDayOfMonthAfter2Months;
 
 > Returns ``` 2025-09-30 ```. Last day of September as 2 months was added to the original date.
 
-[Return to top](#function-list)
---------------------------------------------------------------------
+[Return to types of datetime functions](#types-of-datetime-functions)
+--------------------------------------------------------------------------------
 
 ## Format and Casting
 - These functions are able to change the formats of the date and time values.
