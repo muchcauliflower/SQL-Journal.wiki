@@ -1,5 +1,7 @@
 This page is for Numeric Functions (#7 Row-Level Functions).
 
+[Return to main page](https://github.com/muchcauliflower/SQL-Journal/wiki/%237-Row%E2%80%90Level-Functions)
+
 ## Numeric Functions
 
 This is a quick overview on the numeric functions, syntax and examples.
@@ -28,6 +30,9 @@ SELECT ABS(-25)
 
 > Outputs 25.
 
+[Return to top](#numeric-functions)
+--------------------------------------------------------------------
+
 2. CEIL()/CEILING()
 - Rounds a number <b>up</b>.
 
@@ -42,6 +47,9 @@ SELECT CEIL(12.34);
 ```
 
 > Output: 13
+
+[Return to top](#numeric-functions)
+--------------------------------------------------------------------
 
 3. FLOOR()
 - Rounds a number <b>down</b>.
@@ -58,6 +66,10 @@ SELECT FLOOR(12.63);
 
 > Output: 12
 
+
+[Return to top](#numeric-functions)
+--------------------------------------------------------------------
+
 4. ROUND()
 - Rounds a number to a specified number of <u>decimal places</u>.
 
@@ -72,6 +84,9 @@ SELECT ROUND(15.6789, 2);
 ```
 > Output: 15.68
 > Since the following decimal number after the 2nd is 8 (higher than 5, will round up)
+
+[Return to top](#numeric-functions)
+--------------------------------------------------------------------
 
 5. TRUNCATE()
 - Removes the decimal places <u>without any rounding</u>.
@@ -89,6 +104,9 @@ SELECT TRUNCATE(12.98765, 2)
 > Output: 12.98
 > Keeps the first 2 decimal places based on the parameter ``` 2 ```. Following Decimal places will be removed.
 
+[Return to top](#numeric-functions)
+--------------------------------------------------------------------
+
 6. MOD()
 - Returns the remainder of a division operation. Usually for tasks like determining even/odd numbers or finding remainders in mathematical operations.
 
@@ -102,6 +120,9 @@ Example of MOD():
 SELECT MOD(10, 3);
 ```
 > Output: 1
+
+[Return to top](#numeric-functions)
+--------------------------------------------------------------------
 
 7. POWER()
 - Function is used to raise a number to the power of another number. Usually used in mathematical calculations like compound interest or growth rate.
@@ -117,6 +138,9 @@ SELECT POWER(2,3);
 ```
 > Output: 8
 
+[Return to top](#numeric-functions)
+--------------------------------------------------------------------
+
 8. SQRT()
 - Returns a square root of a number. This is useful for mathematical calculations involving geometry or statistical analysis.
 
@@ -130,6 +154,9 @@ Example of SQRT():
 SELECT SQRT(16);
 ```
 > Output: 4
+
+[Return to top](#numeric-functions)
+--------------------------------------------------------------------
 
 9. RAND()
 - RAND() function generates a random floating-point number between 0 and 1. This function is commonly used for simulations, lotteries of generating random samples.
@@ -145,5 +172,5 @@ SELECT RAN();
 ```
 > Output: 0.287372
 
-[Return to top](#function-list)
+[Return to top](#numeric-functions)
 --------------------------------------------------------------------
