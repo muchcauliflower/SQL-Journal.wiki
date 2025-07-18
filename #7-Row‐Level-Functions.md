@@ -12,6 +12,7 @@ A row function is a built-in function that assigns a unique number or rank to ea
 Source: [upgrad](https://www.upgrad.com/blog/row-function-in-sql/)
 
 There are many types of functions, these include:
+## Function List
 
 1. [String Functions](#string-functions)
 2. [Numeric Functions](#numeric-functions)
@@ -68,7 +69,7 @@ SELECT CONCAT('SQL ', 'is ', 'fun!');
 
 > Either make a separate string or add a space in the provided string given that it is able to be edited.
 
-[Return to String Functions](#string-functions)
+[Return to top](#function-list)
 --------------------------------------------------------------------
 ### LOWER/UPPER
 #### Lower and Upper Functions
@@ -100,7 +101,7 @@ FROM Customers;
 ```
 > Will return a column ``` UppercaseCustomerName``` and ```LowercaseCustomerName``` with fields of data in upper-case and lower-case
 
-[Return to String Functions](#string-functions)
+[Return to top](#function-list)
 --------------------------------------------------------------------
 
 ### TRIM
@@ -141,7 +142,7 @@ SELECT RTRIM('SQL Tutorial     ') AS RightTrimmedString;
 > Simply just removes the trailing spaces from the strings.
 
 
-[Return to String Functions](#string-functions)
+[Return to top](#function-list)
 --------------------------------------------------------------------
 
 ### REPLACE
@@ -200,7 +201,7 @@ SELECT STUFF('SQL Tutorial', 1, 3, 'HTML');
 ```
 > Explanation, the replace starts in the first position or index, at 'S', and the length 3 will remove the 3 indexes starting from the starting index. so 'SQL'.
 
-[Return to String Functions](#string-functions)
+[Return to top](#function-list)
 --------------------------------------------------------------------
 
 ### LEN
@@ -230,7 +231,7 @@ SELECT DATALENGTH('   W3Schools.com   ');
 
 > It will count both leading and trailing spaces instead of the start and end of a string.
 
-[Return to String Functions](#string-functions)
+[Return to top](#function-list)
 --------------------------------------------------------------------
 
 ### LEFT
@@ -264,7 +265,7 @@ SELECT RIGHT('SQL Tutorial', 3) AS ExtractString;
 
 > Returns 'ial'
 
-[Return to String Functions](#string-functions)
+[Return to top](#function-list)
 --------------------------------------------------------------------
 
 ### SUBSTRING
@@ -281,7 +282,7 @@ SELECT SUBSTRING('SQL Tutorial', 1, 3) AS ExtractString;
 ```
 > Returns 'SQL'
 
-[Return to String Functions](#string-functions)
+[Return to top](#function-list)
 --------------------------------------------------------------------
 
 ## Numeric Functions
@@ -431,3 +432,7 @@ Example of RAND():
 SELECT RAN();
 ```
 > Output: 0.287372
+
+[Return to top](#function-list)
+--------------------------------------------------------------------
+
