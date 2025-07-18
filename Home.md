@@ -16,7 +16,7 @@ Links:
 - [#5 Filtering Data](https://github.com/muchcauliflower/SQL-Journal/wiki/%235-Filtering-Data)
 - [#6 Combining Data](https://github.com/muchcauliflower/SQL-Journal/wiki/%236-Combining-Data)
 - [#7 Row-Level Functions](https://github.com/muchcauliflower/SQL-Journal/wiki/%237-Row%E2%80%90Level-Functions)
-- <u>Aggregation & Analytical Functions</u>
+- [#8 Aggregation & Analytical Functions](https://github.com/muchcauliflower/SQL-Journal/wiki/%238-(Aggregation-&-Analytical-Functions))
 - <u>Advanced SQL Techniques</u>
 - <u>Performance Optimization</u>
 - <u>AI & SQL</u>
