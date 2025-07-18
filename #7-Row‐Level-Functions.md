@@ -762,8 +762,95 @@ SELECT CAST(25.65 AS varchar);
 ## Calculation
 - These functions calculate the date and times
 These functions include:
-- DATEADD()
-- DATEFIDD
+- [DATEADD()](#dateadd-function)
+- [DATEDIFF()](#datediff-function)
+
+### DATEADD Function
+
+- Adds(or substracts) a specified time interval to a date
+
+Syntax for DATEADD()
+
+```
+DATEADD(datepart, number, date)
+```
+
+Example of DATEADD():
+
+Adding 10 days:
+```
+SELECT DATEADD(DAY, 10, GETDATE()) AS TenDaysAfter;
+```
+
+> Returns ``` 2025-07-29 00:45:24.087 ```
+
+Subtracting 3 months
+
+```
+SELECT DATEADD(MONTH, -3, '2025-07-19') AS ThreeMonthsBefore;
+```
+
+> Returns ``` 2025-04-19 00:00:00.000 ```
+
+[Return to calculation](#calculation)
+--------------------------------------------------------------------------------
+
+### DATEDIFF Function
+- ``` DATEDIFF() ``` returns the difference between two dates in a specified unit.
+
+Syntax if DATEDIFF()
+```
+DATEDIFF(datepart, startdate, enddate)
+```
+
+Examples of DATEDIFF():
+Number of days between two dates:
+
+```
+SELECT DATEDIFF(DAY, '2025-07-01', '2025-07-18') AS DaysDiff;
+```
+
+> Returns 17
+
+Number of months between dates:
+
+```
+SELECT DATEDIFF(MONTH, '2025-01-01', '2025-07-18') AS MonthsDiff;
+```
+
+> Returns 6
+
+Number of Years between dates:
+
+```
+SELECT DATEDIFF(YEAR, '2000-07-18', GETDATE()) AS YearsDiff;
+```
+
+> Returns 25
+
+[Return to calculation](#calculation)
+--------------------------------------------------------------------------------
+
+[Return to types of datetime functions](#types-of-datetime-functions)
+--------------------------------------------------------------------------------
+
 
 ## Validation
 - This only includes one: ``` ISDATE ```.
+
+### ISDATE function
+``` ISDATE() ``` is used to check whether an expression can be converted to a valid date/time
+
+Syntax for ISDATE():
+
+```
+ISDATE(expression)
+```
+
+This will only result in a 1 or 0. meaning true (can be converted) or false (cannot be converted)
+
+Examples of ISDATE():
+```
+SELECT ISDATE('2025-07-18') AS IsValidDate;   -- Returns 1
+SELECT ISDATE('not a date') AS IsValidDate;   -- Returns 0
+```
