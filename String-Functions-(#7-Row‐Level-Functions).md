@@ -1,5 +1,7 @@
 This page is for String Functions (#7 Row‐Level Functions)
 
+[Return to main page](https://github.com/muchcauliflower/SQL-Journal/wiki/%237-Row%E2%80%90Level-Functions)
+
 ## String Functions
 - String Functions are built-in functions that enable us to manipulate and process text data stored in a database. Example of text fields are names, descriptions, and addresses.
 
