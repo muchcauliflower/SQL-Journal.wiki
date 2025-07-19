@@ -1,0 +1,1 @@
+This page is for Window Basics (#8 Aggregation & Analytical Functions).
