@@ -251,3 +251,15 @@ When a using a frame clause:
 - ``` LOWER VALUE ``` must be <B>BEFORE</b> the ``` HIGHER VALUE ```.
 
 <img src="https://github.com/user-attachments/assets/e06bf3c1-567a-460b-a7ab-906a55204ba1" width="900" />
+
+Example
+```
+SELECT
+	OrderID,
+	OrderDate,
+	OrderStatus,
+	Sales,
+	SUM(Sales) OVER (PARTITION BY OrderStatus ORDER BY OrderDate
+	ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING) TotalSales
+FROM Sales.Orders
+```
