@@ -1,1 +1,192 @@
 This page is for Window Basics (#8 Aggregation & Analytical Functions).
+
+[Return to main](https://github.com/muchcauliflower/SQL-Journal/wiki/Window-Basics-(%238-Aggregation-&-Analytical-Functions))
+
+## Overview of Window Functions
+Window functions are similar to ``` GROUP BY ``` which both are used to <u>perform calculations across rows.</u>
+
+Difference between Window Functions and ``` GROUP BY ```:
+
+## Purpose
+
+|Feature |Description|
+|--------|-----------|
+|GROUP BY|Aggregates data across groups of rows, returning <u><b>one row per group.</b></u>|
+|Window Functions|Perform calculations across a set of rows <u>related to the current row</u>, but <b><u>retain the original lows</u></b>|
+
+## Result Set
+- ``` GROUP BY ``` reduces the number of rows.
+- <u>Window Function</u> do <b>not reduce</b> the number of rows. They add an additional column with the aggregated value.
+
+Taken from table Sales.Orders:
+
+<img src="https://github.com/user-attachments/assets/1c2fb061-c021-43c3-985c-57756431fdd8" width="1100" />
+
+
+Using ``` GROUP BY ```:
+
+<img src="https://github.com/user-attachments/assets/491c0446-4e10-43bf-8b7e-d313b8b3cfe0" width="300" />
+
+> A <u>group result has returned</u>.
+
+> The following rows that have the same ProductID have been grouped together.
+
+<u>In the event that there may be other columns that are present, <b>aggregation is still required</b></u>
+
+eg. Adding ``` OrderID ```, ``` OrderDate ```
+
+```
+SELECT
+	OrderID,
+	OrderDate,
+	ProductID,
+	SUM(SALES) totalSales
+FROM Sales.Orders
+GROUP BY ProductID;
+```
+
+> This will return an error.
+
+> ``` Column 'Sales.Orders.OrderID' is invalid in the select list because it is not contained in either an aggregate function or the GROUP BY clause. ```
+
+- Adding ``` OrderID ``` and ``` OrderDate ``` in the ``` GROUP BY ``` clause will return a result, <b>however will return a segregated SUM as there are other columns to consider.</b>
+
+<img src="https://github.com/user-attachments/assets/5befe3e8-934f-464b-a7b1-64139e7a6331" width="320" />
+
+## Applying Window Functions
+With the use of <u><b>Window Functions</b></u>. <b>All original rows are preserved</b>, with <u>all aggregated columns added.</u>
+
+## Window Function Syntax
+
+The Basic Syntax of window functions:
+
+```
+<window_function>() OVER (
+    [PARTITION BY partition_expression]
+    [ORDER BY order_expression]
+    [ROWS | RANGE frame_specification]
+)
+```
+
+For the case of the example. we can use the Window Function(```SUM() OVER() ```)
+```
+SELECT
+	OrderID,
+	OrderDate,
+	ProductID,
+	SUM(sales) OVER(PARTITION BY ProductID) AS totalSales
+FROM Sales.Orders;
+```
+
+Output:
+
+<img src="https://github.com/user-attachments/assets/e22c6c9c-f739-4385-8579-717e7ed50b12" width="375" />
+
+> The Window Functions retains ``` SUM(sales) ``` per ``` ProductID ``` because of the ``` PARTITION BY ```.
+
+> Simply, ``` PARTITION BY ProductID ``` keeps the focus only on the column so the SUM is able to work
+
+> In short: ``` PARTITION BY ``` <b>isolates the aggregation to ProductID, without touching other columns.</b>
+
+## </> Window Syntax
+
+Visual Representation of the Window Function Syntax:
+
+<img src="https://github.com/user-attachments/assets/4ee36f6b-94bb-44ba-a65f-8b3fa0e77ebf" width="900" />
+
+```
+<window_function>() OVER (
+    [PARTITION BY partition_expression]
+    [ORDER BY order_expression]
+    [ROWS | RANGE frame_specification]
+)
+```
+
+Example:
+
+``` AVG(Sales) OVER ( PARTITION BY Category ORDER BY OrderDate ROWS UNBOUNDED PRECEDING ) ```
+
+# Window Function and Expression
+
+<u>Window Function</u>:
+
+- The ```<window_function>()``` from the example would be ``` AVG(Sales) ```
+
+<b><Window Functions</b> here are the calculations used/performed on or within the window.
+
+There are many <b>Window Functions</b>. They are classified into <u>three categories:</u>
+
+1. [Aggregate Functions]()
+2. [Rank Functions]()
+3. [Value Functions]()
+
+>[!NOTE]
+>They have their own separate pages due to the many functions they have.
+
+<u>Function Expression</u>:
+
+- In ``` AVG(Sales) ```, ``` Sales ``` would be the <b>Function Expression</b>.
+
+<b>Function Expressions</b> are arguments you pass to a function.
+
+here are the following Window Expression you can pass in the function:
+
+<img src="https://github.com/user-attachments/assets/344a54a6-5a8e-4ad2-a449-7c2f4f08bf27" width="900" />
+
+<u>Data types allowed in each function:</u>
+
+Here is the different data types accepted for each function:
+
+<img src="https://github.com/user-attachments/assets/52f97164-3bfd-44a1-950a-dba197d2d014" width="900" />
+
+## Over Clause
+<u>Over clause</u>
+
+- After the [Window Function](#window-function-and-expression) (``` AVG(Sales) ```, <b>an</b> ``` OVER() ``` <b>clause is next</b>.
+
+The ``` OVER ``` clause <b>tells SQL that the function used a window function</b>
+
+
+## Partition By
+
+- The ``` PARTITION BY ``` is the first used inside the ``` OVER() ``` clause
+
+<b>PARTITION BY</b> divides the result set into <u>partitions (Windows)</u>
+
+- <b>PARTITION BY</b> divides the rows into groups, based on the column/s
+
+Visual Representation:
+
+<img src="https://github.com/user-attachments/assets/4d64b548-c6d1-4178-85be-4a92874c84c2" width="900" />
+
+>[!IMPORTANT]
+> Understanding the the PARTITION BY calculation in this representation makes understanding partition easier.
+
+Examples of how calculation works with PARTITION BY:
+
+<b>Without</b> PARTITION BY:
+
+```
+SUM(Sales) OVER ()
+```
+
+> This calculates total sales <b>across all rows <u>Entire Result Set</u></b>.
+
+PARTITION BY <b>Single Column</b>:
+
+```
+SUM(Sales) OVER (PARTITION BY Product)
+```
+
+> This calculates total sales <u>for each product</u>.
+
+PARTITION BY <b>Combined-Columns</b>:
+
+```
+SUM(Sales) OVER (PARTITION BY Product, OrderStatus)
+```
+
+> This calculates total sales for each combination of Product and order Status.
+
+## PARTITION Clause on Window Syntax
+<b>The</b> ``` PARTITION ``` <b>clause is OPTIONAL. If you don't specify the partition clause, the window function treats all rows as a single partition.</b>
