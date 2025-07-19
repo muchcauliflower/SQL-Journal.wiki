@@ -139,6 +139,12 @@ Here is the different data types accepted for each function:
 
 <img src="https://github.com/user-attachments/assets/52f97164-3bfd-44a1-950a-dba197d2d014" width="900" />
 
+[Return to top (Window Function and Expression)](#window-function-and-expression)
+--------------------------------------------------------------------------------
+
+>[!NOTE]
+>Last <u>Value Function</u> is <b>LAST_VALUE()</b>
+
 ## Over Clause
 <u>Over clause</u>
 
@@ -190,3 +196,30 @@ SUM(Sales) OVER (PARTITION BY Product, OrderStatus)
 
 ## PARTITION Clause on Window Syntax
 <b>The</b> ``` PARTITION ``` <b>clause is OPTIONAL. If you don't specify the partition clause, the window function treats all rows as a single partition.</b>
+
+Current visual representation of the window function so far with ``` PARTITION ``` Clause:
+
+<img src="https://github.com/user-attachments/assets/27c49403-1a69-4227-8569-4b8482682311" width="900" />
+
+
+[Return to top (Window Function and Expression)](#window-function-and-expression)
+--------------------------------------------------------------------------------
+
+## Order By
+
+- The ``` ORDER BY ``` clause is defined within the ``` OVER() ``` clause.
+<b>ORDER BY</b> sorts the data within a window in either <u>Ascending</u> ```ASC``` or <u>Descending</u> ```DESC```
+
+## ORDER BY Clause on Window Syntax
+
+- For <b>Aggregate Functions</b> (``` SUM() ```, ``` AVG() ```, ``` MIN() ```, ``` MAX() ```, ``` COUNT() ```). The <b>ORDER BY</b> is <b><u>OPTIONAL</u></b>. Window functions <u>can compute over the entire partition without order.</u>
+
+- However, for <b>Ranking Functions</b> (``` ROW_NUMBER() ```, ``` RANK() ```, ``` DENSE_RANK() ```, ``` CUME_DIST() ```, ``` PERCENT_RANK ```, ``` NTILE() ```) and <b>Value Functions</b> (``` LEAD() ```, ``` LAG() ```, ``` FIRST_VALUE() ```, ``` LAST_VALUE() ```) is <b><u>REQUIRED</u></b>. <b>Ranking Functions</b> is meaningless without a defined order and is dependent on cases for <b>Value Functions</b>.
+
+Current visual representation of the window function so far with ``` ORDER ``` clause:
+
+<img src="https://github.com/user-attachments/assets/aeaf5f48-24cb-470d-9204-26bdb24c0935" width="900" />
+
+
+[Return to top (Window Function and Expression)](#window-function-and-expression)
+--------------------------------------------------------------------------------
