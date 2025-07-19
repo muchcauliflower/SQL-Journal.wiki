@@ -223,3 +223,31 @@ Current visual representation of the window function so far with ``` ORDER ``` c
 
 [Return to top (Window Function and Expression)](#window-function-and-expression)
 --------------------------------------------------------------------------------
+
+## Frame Clase
+
+- the example code. The last remaining parts ``` ROWS UNBOUNDED PRECEDING ``` is a <u>window frame</u> or Frame Clause
+
+A <b>Window Frame</b> defines a subset of rows within each window that is relevant for the calculation.
+
+In my own words:
+- The <b>frame clause</b> is like zooming into a subset of a window from a ``` PARTITION BY ```.
+- Simply. We want to work on a <b>specific range</b> of rows within a window, not the <b>entire window</b>
+
+> A partition within a partition.. Partitionception
+
+## Frame Clause Syntax
+
+Here is the visual representation of a frame clause:
+
+The frame clause consists of the following:
+
+- ```Frame Types```: ROW or RANGE
+- ``` Frame Boundary (Lower value) ```: Current ROW, N PRECEDING, or UNBOUNDED PRECEDING
+- ``` Frame Boundary (Higher Value) ```: CURRENT ROW, N FOLLOWING, or UNBOUNDED FOLLOWING
+
+When a using a frame clause:
+- Frame clauses can only be used together with ``` ORDER BY ``` clause.
+- ``` LOWER VALUE ``` must be <B>BEFORE</b> the ``` HIGHER VALUE ```.
+
+<img src="https://github.com/user-attachments/assets/e06bf3c1-567a-460b-a7ab-906a55204ba1" width="900" />
