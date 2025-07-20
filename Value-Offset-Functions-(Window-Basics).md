@@ -1,0 +1,1 @@
+This page is for Value/Offset Functions (Window Basics).
