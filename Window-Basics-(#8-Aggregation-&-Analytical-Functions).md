@@ -116,9 +116,9 @@ Example:
 
 There are many <b>Window Functions</b>. They are classified into <u>three categories:</u>
 
-1. [Aggregate Functions]()
-2. [Rank Functions]()
-3. [Value Functions]()
+1. [Aggregate Functions](https://github.com/muchcauliflower/SQL-Journal/wiki/Aggregate-Functions-(Window-Basics))
+2. [Rank Functions](https://github.com/muchcauliflower/SQL-Journal/wiki/Rank-Functions-(Window-Basics))
+3. [Value Functions](https://github.com/muchcauliflower/SQL-Journal/wiki/Value-Offset-Functions-(Window-Basics))
 
 >[!NOTE]
 >They have their own separate pages due to the many functions they have.
