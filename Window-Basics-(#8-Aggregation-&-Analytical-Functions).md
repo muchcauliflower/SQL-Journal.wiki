@@ -386,3 +386,78 @@ The values of the result table are as follows:
 This simply selects the beginning until the end of the window. As if there was no ``` Frame ``` clause.
 
 ----------------------------------------------------------------------------------------------------
+
+## Window Function Rules
+
+There are 4 rules or constraints when using the ``` WINDOW ``` clause.
+
+1. Window functions can be used <b>ONLY</b> in <u>SELECT</u> and <u>ORDER BY</u> clauses.
+
+2. <u>Nesting</u> Window Functions is not allowed.
+
+3. SQL ``` EXECUTE ``` ``` WINDOW ``` Functions after WHERE clause.
+
+4. Window Function can be used together with ``` GROUP BY ``` in the same query. <b>ONLY IF</b> the same <b>columns</b> are used.
+
+<img src="https://github.com/user-attachments/assets/ca32c7b9-53b7-4cbb-b33b-d41a279310d9" width="900" />
+
+[Return to top](#overview-of-window-functions)
+--------------------------------------------------------------------------------
+
+## Summary
+
+- <b>Window Functions</b> perform calculations across a set of table rows related to the current row, <b>without collapsing</b> the result set (unlike ``` GROUP BY ```)
+
+<u>Windows vs GROUP BY</u>
+- <b>Window Functions</b> are more powerful and flexible
+- ``` GROUP BY ``` reduces the rows as Windows preserve them
+
+<u>Preserving rows</u>
+- Preserving Rows <b>keep detailed row-level data</b> while adding calculated metrics (like running totals, ranks, or comparisons).
+- Through preserving, we <b>avoid losing context<b> as <b>both original data and computed result are shown side by side</b>.
+- We are also able to <b>query complex analytics</b> (e.g "Top 3 per category", "value vs average", etc.) <b>without subqueries or joins</b>.
+
+<u>Window Function Structure</u>
+The structure are as followes
+
+```
+f(n) <Window Function> OVER (Window Definition)
+```
+
+Window Definition includes:
+- ``` PARTITION BY ```: Divides data
+- ``` ORDER BY ```: Sort data
+- ``` FRAME ``` clause: Define the subset of rows (optional)
+
+<u>Types of Window Functions</u>
+
+<b>Aggregate</b>:
+
+- ``` SUM() ```
+- ``` AVG() ```
+- ``` MIN() ```
+- ``` MAX() ```
+- ``` COUNT() ```
+
+<b>Rank</b>:
+- ``` RANK() ```
+- ``` DENSE_RANK() ```
+- ``` ROW_NUMBER() ```
+- ``` NTILE() ```
+
+<b>Value</b>:
+- ``` LEAD() ```
+- ``` LAG() ```
+- ``` FIRST_VALUE() ```
+- ``` LAST_VALUE() ```
+- ``` NTH_VALUE() ```
+
+<u>Rules</u>:
+
+1. Can be used <b>ONLY</b> in ``` SELECT ``` and ``` ORDER BY ``` clauses.
+2. <b>Nesting</b> window functions is <b>not allowed</b>.
+3. Executed <b>after</b> ``` WHERE ``` clause (in logical query processing)
+4. Can be combined with ``` GROUP BY ``` <b>ONLY IF same columns are used</b>.
+
+[Return to top](#overview-of-window-functions)
+--------------------------------------------------------------------------------
