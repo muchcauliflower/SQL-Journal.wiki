@@ -320,7 +320,6 @@ The values of the result table are as follows:
 |Jun  |70   |                       ``` 70 ```|
 
 
-> input
 ----------------------------------------------------------------------------------------------------
 
 ``` BETWEEN 1 PRECEDING AND CURRENT ROW ```
