@@ -268,35 +268,64 @@ FROM Sales.Orders
 
 ``` BETWEEN CURRENT ROW AND 2 FOLLOW ```
 
-![Screenshot_20250720_021218_YouTube](https://github.com/user-attachments/assets/39125104-7920-4427-a457-b3f60c2f7251)
+<img src='https://github.com/user-attachments/assets/39125104-7920-4427-a457-b3f60c2f7251' width = 500>
 
-![Screenshot_20250720_021230_YouTube](https://github.com/user-attachments/assets/2683dc05-d1d7-41fc-b32b-9ea486467957)
+> input
 
-![Screenshot_20250720_021323_YouTube](https://github.com/user-attachments/assets/7d5e5f4b-df54-461a-aaf5-8ac17a7b83f0)
 
-![Screenshot_20250720_021330_YouTube](https://github.com/user-attachments/assets/6ef39552-59f1-47b2-92bf-95bc03dad4fe)
+<img src='https://github.com/user-attachments/assets/2683dc05-d1d7-41fc-b32b-9ea486467957' width = 500>
 
-![Screenshot_20250720_021341_YouTube](https://github.com/user-attachments/assets/be489575-bd46-4c7c-b6d6-b66b4225f644)
+> input
 
+<img src='https://github.com/user-attachments/assets/7d5e5f4b-df54-461a-aaf5-8ac17a7b83f0' width = 500>
+
+> input
+
+<img src='https://github.com/user-attachments/assets/6ef39552-59f1-47b2-92bf-95bc03dad4fe' width = 500>
+
+> input
+
+<img src='https://github.com/user-attachments/assets/be489575-bd46-4c7c-b6d6-b66b4225f644' width = 500>
+
+> input
+
+----------------------------------------------------------------------------------------------------
 
 ``` BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING ```
 
-![Screenshot_20250720_021407_YouTube](https://github.com/user-attachments/assets/6f2e077b-4de1-45c9-aa23-2b63424f3306)
+<img src ='https://github.com/user-attachments/assets/6f2e077b-4de1-45c9-aa23-2b63424f3306' width = 500>
+
+> input
+----------------------------------------------------------------------------------------------------
 
 ``` BETWEEN 1 PRECEDING AND CURRENT ROW ```
 
-![Screenshot_20250720_021455_YouTube](https://github.com/user-attachments/assets/27835804-0801-4ab1-af13-38368f4e80d7)
+<img src = 'https://github.com/user-attachments/assets/27835804-0801-4ab1-af13-38368f4e80d7' width = 500>
+
+> input
+
+----------------------------------------------------------------------------------------------------
 
 ``` BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW ```
 
-![Screenshot_20250720_021514_YouTube](https://github.com/user-attachments/assets/ab56abd9-725c-4239-93df-797a1ae08596)
+<img src = 'https://github.com/user-attachments/assets/ab56abd9-725c-4239-93df-797a1ae08596' width = 500>
+
+> input
+
+----------------------------------------------------------------------------------------------------
 
 ``` BETWEEN 1 PRECEDING AND 1 FOLLOWING ```
 
-![Screenshot_20250720_021530_YouTube](https://github.com/user-attachments/assets/8a7ac21a-ba08-46dd-a6ec-05f9c9d57499)
+<img src = 'https://github.com/user-attachments/assets/8a7ac21a-ba08-46dd-a6ec-05f9c9d57499' width = 500>
 
+> input
+
+----------------------------------------------------------------------------------------------------
 
 ``` BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING ```
 
-![Screenshot_20250720_021559_YouTube](https://github.com/user-attachments/assets/c8a8c1fd-08aa-4609-8337-be1647b13108)
+<img src = 'https://github.com/user-attachments/assets/c8a8c1fd-08aa-4609-8337-be1647b13108' width = 500>
 
+> input
+
+----------------------------------------------------------------------------------------------------
