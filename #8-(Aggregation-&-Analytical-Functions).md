@@ -7,7 +7,7 @@ In this page. The following topics will be discussed:
 
 - [Aggregate Functions](https://github.com/muchcauliflower/SQL-Journal/wiki/Aggregate-Functions-(%238-Aggregation-&-Analytical-Functions))
 - [Window Basics](https://github.com/muchcauliflower/SQL-Journal/wiki/Window-Basics-(%238-Aggregation-&-Analytical-Functions))
-- [Window Aggregate Func.]
-- [Window Ranking Func.]
-- [Window Value Func.]
+- [Window Aggregate Func.](https://github.com/muchcauliflower/SQL-Journal/wiki/Aggregate-Functions-(Window-Basics))
+- [Window Ranking Func.](https://github.com/muchcauliflower/SQL-Journal/wiki/Rank-Functions-(Window-Basics))
+- [Window Value Func.](https://github.com/muchcauliflower/SQL-Journal/wiki/Value-Offset-Functions-(Window-Basics))
 
