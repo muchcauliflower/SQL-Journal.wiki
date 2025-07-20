@@ -33,16 +33,71 @@ Visual Representation:
 
 ## COUNT Window Function
 
+``` COUNT(*) ``` Returns the <u>number of rows</u> in a window
+
+```
+COUNT(*) OVER (PARTITION BY Product)
+```
+
+Visual Example:
+
+<img src="https://github.com/user-attachments/assets/14c8319e-488a-459a-8063-47afefc3521c" width="600" />
+
+> It counts the number of rows in the window. In this case it would be 3 since there are 3 rows of the product ``` Caps ```.
+
+> ``` Gloves ``` is a different window due to the ``` PARTITION ``` clause.
+
+<img src="https://github.com/user-attachments/assets/d7aa3c19-9bd4-46d7-98e6-3e71265b4d17" width="600" />
+
+> There is no difference in using ``` COUNT(1) ``` and ``` COUNT(*) ```. They mean the same.
+
+> Since we are using the ``` Asterisk * ```. It would select the whole row, hence why the ``` NULL ``` in the left example is included.
+
+> To exclude, specify a column in the expression instead of using the ``` Asterisk * ```
+
+## Use cases for COUNT() Window Functions
+
+We can use the ``` COUNT() ``` Window Function for the following:
+
+1. Overall Analysis (```SELECT(*) OVER () <column alias>```)
+2. Category Analysis (```SELECT(*) OVER (PARTITION BY <column>) <column alias> ```)
+3. Quality Checks: Identify NULLs (``` SELECT(Sale) OVER () <column alias>```)
+
+> Having a specific column instead of using ``` Asterisk * ```  will make the checks strict
+4. Quality Checks: Identify Duplicates
+
+<img src="https://github.com/user-attachments/assets/55ec4154-82af-4cdd-b9ac-aaf388d8f281" width="700"/>
+
+- Like this example: we can use ``` COUNT() ``` and ``` PARTITION ``` clause to find how many duplicates a primary key has.
+
+
 
 [Return to the top](#summary-of-window-aggregate-functions)
 --------------------------------------------------------------------------------
 
+## SUM Window Function
+- The ``` SUM ``` Window <u>function returns the <b>sum values</b> in a way</u>
 
+- The ``` SUM ``` function only allows <b>numerical</b> data types.
 
+Visual Example:
 
+<img src="https://github.com/user-attachments/assets/fae1d6ad-2e2c-4f1e-bb57-36e9b7e4d068" width="600" />
 
+## Comparison Analysis
 
+<u>Comparison Analysis</u> is a use case for aggregate window functions that helps us compare a row's value to the aggregate of a group without collapsing the data into a single row.
 
+Example: Finding the percentage contribution of each product's sales to the total sales
 
+<img src="https://github.com/user-attachments/assets/1efaee1c-a747-46b3-bb77-18933ca67f42" width="600" />
+
+[Return to the top](#summary-of-window-aggregate-functions)
+--------------------------------------------------------------------------------
+
+## AVG Window Function
+
+[Return to the top](#summary-of-window-aggregate-functions)
+--------------------------------------------------------------------------------
 
 
