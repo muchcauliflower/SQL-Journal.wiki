@@ -266,7 +266,7 @@ FROM Sales.Orders
 
 ## Visual Process of ``` FRAME ``` clause:
 
-``` BETWEEN CURRENT ROW AND 2 FOLLOW ```
+``` BETWEEN CURRENT ROW AND 2 FOLLOWING ```
 
 <img src='https://github.com/user-attachments/assets/39125104-7920-4427-a457-b3f60c2f7251' width = 500>
 
@@ -314,7 +314,7 @@ The values of the result table are as follows:
 |MONTH|SALES|RESULT                           |
 |-----|-----|---------------------------------|
 |Jan  |20   |```20+10+30+5+70``` = ``` 135 ```|
-|Feb  |10   |```10+30+5+70``` = ``` 135 ```   |
+|Feb  |10   |```10+30+5+70``` = ``` 115 ```   |
 |Mar  |30   |```30+5+70``` = ``` 105 ```      |
 |Apr  |5    |```5+70``` = ``` 75 ```          |
 |Jun  |70   |                       ``` 70 ```|
@@ -348,7 +348,17 @@ The values of the result table are as follows:
 
 <img src = 'https://github.com/user-attachments/assets/ab56abd9-725c-4239-93df-797a1ae08596' width = 500>
 
-> input
+``` UNBOUNDED PROCEEDING ``` means the highlight stays at the beginning of the frame. The <b>starting range does not change</b>
+
+The values of the result table are as follows:
+
+|MONTH|SALES|RESULT                           |
+|-----|-----|---------------------------------|
+|Jan  |20   |```20```                         |
+|Feb  |10   |```20+10``` = ``` 30 ```         |
+|Mar  |30   |```20+10+30``` = ``` 60 ```      |
+|Apr  |5    |```20+10+30+5``` = ``` 65 ```    |
+|Jun  |70   |```20+10+30+5+70``` = ``` 135 ```|
 
 ----------------------------------------------------------------------------------------------------
 
@@ -356,7 +366,17 @@ The values of the result table are as follows:
 
 <img src = 'https://github.com/user-attachments/assets/8a7ac21a-ba08-46dd-a6ec-05f9c9d57499' width = 500>
 
-> input
+- Selects or highlights the 1 row(s) before the current row until 1 row(s) after the current row.
+
+The values of the result table are as follows:
+
+|MONTH|SALES|RESULT                           |
+|-----|-----|---------------------------------|
+|Jan  |20   |```20+10```                      |
+|Feb  |10   |```20+10+30``` = ``` 60 ```      |
+|Mar  |30   |```10+30+5``` = ``` 45 ```       |
+|Apr  |5    |```30+5+70``` = ``` 105 ```      |
+|Jun  |70   |```5+70``` = ``` 75 ```          |
 
 ----------------------------------------------------------------------------------------------------
 
@@ -364,6 +384,6 @@ The values of the result table are as follows:
 
 <img src = 'https://github.com/user-attachments/assets/c8a8c1fd-08aa-4609-8337-be1647b13108' width = 500>
 
-> input
+This simply selects the beginning until the end of the window. As if there was no ``` Frame ``` clause.
 
 ----------------------------------------------------------------------------------------------------
