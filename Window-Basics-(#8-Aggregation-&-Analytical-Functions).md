@@ -270,30 +270,55 @@ FROM Sales.Orders
 
 <img src='https://github.com/user-attachments/assets/39125104-7920-4427-a457-b3f60c2f7251' width = 500>
 
-> input
 
+Explanation:
+
+- When using a ``` FRAME ``` clause. SQL will select a <b>frame</b> within the window (In the ``` PARTITION BY ```). Simply a frame within a frame.
+- In this case the frame clause mentions ``` CURRENT ROW AND 2 FOLLOWING ```, that means when it is selecting that current row, it will <u>highlight</u> the 2 following rows as well and will calculate the <u>highlighted row</u>.
+
+> The calculated sum of 20, 10, and 30 is 70
 
 <img src='https://github.com/user-attachments/assets/2683dc05-d1d7-41fc-b32b-9ea486467957' width = 500>
 
-> input
+
+- It then selects the following row in which the highlight moves as well since it queries the <u>2 following</u>.
+
+> The calculated sum of 10, 30, and 5 is 45
 
 <img src='https://github.com/user-attachments/assets/7d5e5f4b-df54-461a-aaf5-8ac17a7b83f0' width = 500>
 
-> input
+> The calculated sum of 30, 5, and 70 is 105
 
 <img src='https://github.com/user-attachments/assets/6ef39552-59f1-47b2-92bf-95bc03dad4fe' width = 500>
 
-> input
+- When the selected row gets out of range, it simply returns nothing. It will not restart and return to the 1st row.
+
+> The calculated sum of 5 and and 70 is 75
 
 <img src='https://github.com/user-attachments/assets/be489575-bd46-4c7c-b6d6-b66b4225f644' width = 500>
 
-> input
+- Same case for the previous highlight.
+
+> The calculated sum is only 70 as the following 2 rows are out of range and therefore, will return nothing to sum with.
 
 ----------------------------------------------------------------------------------------------------
 
 ``` BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING ```
 
 <img src ='https://github.com/user-attachments/assets/6f2e077b-4de1-45c9-aa23-2b63424f3306' width = 500>
+
+``` UNBOUNDED FOLLOWING ``` means the highlight stays at the last row. it will not move the highlight. So every time the current row goes to the next row, the highlight becomes smaller.
+
+The values of the result table are as follows:
+
+|MONTH|SALES|RESULT                           |
+|-----|-----|---------------------------------|
+|Jan  |20   |```20+10+30+5+70``` = ``` 135 ```|
+|Feb  |10   |```10+30+5+70``` = ``` 135 ```   |
+|Mar  |30   |```30+5+70``` = ``` 105 ```      |
+|Apr  |5    |```5+70``` = ``` 75 ```          |
+|Jun  |70   |                       ``` 70 ```|
+
 
 > input
 ----------------------------------------------------------------------------------------------------
@@ -302,7 +327,20 @@ FROM Sales.Orders
 
 <img src = 'https://github.com/user-attachments/assets/27835804-0801-4ab1-af13-38368f4e80d7' width = 500>
 
-> input
+
+``` PRECEDING ``` means a row before the current row.
+
+The values of the result table are as follows:
+
+|MONTH|SALES|RESULT                           |
+|-----|-----|---------------------------------|
+|Jan  |20   |```20```                         |
+|Feb  |10   |```10+20``` = ``` 30 ```         |
+|Mar  |30   |```30+10``` = ``` 40 ```         |
+|Apr  |5    |```5+30``` = ``` 35 ```          |
+|Jun  |70   |```70+5``` = ``` 75 ```          |
+
+
 
 ----------------------------------------------------------------------------------------------------
 
