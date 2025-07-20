@@ -1,0 +1,1 @@
+This page is for Aggregate Functions (Window Basics).
